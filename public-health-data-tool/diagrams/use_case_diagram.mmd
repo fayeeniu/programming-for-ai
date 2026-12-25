@@ -1,0 +1,70 @@
+graph TB
+    subgraph Actors
+        Researcher[Researcher]
+        Analyst[Data Analyst]
+        Stakeholder[Non-technical Stakeholder]
+    end
+    
+    subgraph "Public Health Data Analysis Tool"
+        UC1[Load Data from CSV]
+        UC2[Load Data from Database]
+        UC3[Clean and Validate Data]
+        UC4[Filter by Location]
+        UC5[Filter by Date Range]
+        UC6[Filter by Health Indicator]
+        UC7[Generate Summary Statistics]
+        UC8[Generate Grouped Summaries]
+        UC9[Calculate Trends]
+        UC10[Create Line Chart]
+        UC11[Create Bar Chart]
+        UC12[Export to CSV]
+        UC13[Create Database Record]
+        UC14[Read Database Records]
+        UC15[Update Database Record]
+        UC16[Delete Database Record]
+        UC17[View Logs]
+    end
+    
+    Researcher --> UC1
+    Researcher --> UC2
+    Researcher --> UC3
+    Researcher --> UC4
+    Researcher --> UC5
+    Researcher --> UC6
+    Researcher --> UC7
+    Researcher --> UC8
+    Researcher --> UC9
+    Researcher --> UC10
+    Researcher --> UC11
+    
+    Analyst --> UC1
+    Analyst --> UC2
+    Analyst --> UC3
+    Analyst --> UC4
+    Analyst --> UC5
+    Analyst --> UC6
+    Analyst --> UC7
+    Analyst --> UC8
+    Analyst --> UC12
+    Analyst --> UC13
+    Analyst --> UC14
+    Analyst --> UC15
+    Analyst --> UC16
+    Analyst --> UC17
+    
+    Stakeholder -.-> UC10
+    Stakeholder -.-> UC11
+    Stakeholder -.-> UC12
+    
+    UC3 -.-> UC4
+    UC3 -.-> UC5
+    UC3 -.-> UC6
+    UC4 -.-> UC7
+    UC5 -.-> UC7
+    UC6 -.-> UC7
+    UC7 -.-> UC8
+    UC7 -.-> UC9
+    UC8 -.-> UC10
+    UC8 -.-> UC11
+
+

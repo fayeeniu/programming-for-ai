@@ -1,0 +1,93 @@
+classDiagram
+    class Main {
+        +run_cli_mode()
+        +run_demo_mode()
+        +main()
+    }
+    
+    class CLIModule {
+        +display_main_menu()
+        +get_user_choice()
+        +validate_input()
+        +handle_data_loading()
+        +handle_filtering()
+        +handle_summary()
+        +handle_visualization()
+        +handle_database_operations()
+    }
+    
+    class DataLoader {
+        +load_csv(filepath) DataFrame
+    }
+    
+    class DataCleaner {
+        +clean_data(df) DataFrame
+        +normalize_country_names(df) DataFrame
+    }
+    
+    class DataFilter {
+        +filter_data(df, location, start_date, end_date, health_indicator) DataFrame
+    }
+    
+    class DataSummary {
+        +summarize_data(df) dict
+        +summarize_by_year(df) DataFrame
+        +calculate_trends_over_time(df) dict
+        +get_trend_direction(values) str
+    }
+    
+    class Visualisation {
+        +plot_cases_over_time(df, location)
+        +plot_bar_chart(df, x_column, y_column, title) Figure
+        +plot_cases_by_location(df) Figure
+        +plot_summary_by_year(df) Figure
+        +plot_trends_over_time(df) Figure
+        +plot_comparison_chart(df, x_column, y_columns, title) Figure
+    }
+    
+    class Database {
+        +create_database(db_path, table_name)
+        +get_table_schema(db_path, table_name) List[str]
+        +save_to_database(df, db_path, table_name)
+        +read_from_database(db_path, table_name, filters) DataFrame
+        +create_record(db_path, table_name, record_dict) int
+        +read_records(db_path, table_name, filters) List[dict]
+        +update_record(db_path, table_name, record_id, updates)
+        +delete_record(db_path, table_name, record_id)
+        +count_records(db_path, table_name, filters) int
+    }
+    
+    class Exporter {
+        +export_dataframe_to_csv(df, output_path)
+    }
+    
+    class Logger {
+        +log_action(message, logfile_path)
+    }
+    
+    Main --> CLIModule : uses
+    Main --> DataLoader : uses
+    Main --> DataCleaner : uses
+    Main --> DataFilter : uses
+    Main --> DataSummary : uses
+    Main --> Visualisation : uses
+    Main --> Exporter : uses
+    Main --> Logger : uses
+    Main --> Database : uses
+    
+    CLIModule --> DataLoader : delegates to
+    CLIModule --> DataCleaner : delegates to
+    CLIModule --> DataFilter : delegates to
+    CLIModule --> DataSummary : delegates to
+    CLIModule --> Visualisation : delegates to
+    CLIModule --> Database : delegates to
+    
+    DataLoader ..> DataFrame : returns
+    DataCleaner ..> DataFrame : returns
+    DataFilter ..> DataFrame : returns
+    DataSummary ..> DataFrame : returns
+    Visualisation ..> DataFrame : uses
+    Database ..> DataFrame : uses/returns
+    Exporter ..> DataFrame : uses
+
+
