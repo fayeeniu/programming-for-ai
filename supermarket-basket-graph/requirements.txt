@@ -1,0 +1,7 @@
+# Supermarket Graph Algorithms - Required Dependencies
+# Python 3.7+
+
+# Graph visualization
+matplotlib>=3.5.0
+networkx>=2.6.0
+
